@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My swwtuu 🥺❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+
+<style>
+html { scroll-behavior: smooth; }
+body { margin:0; font-family:'Poppins',sans-serif; color:white; text-align:center; background:black; }
+canvas{position:fixed;top:0;left:0;z-index:-2}
+body::after{content:"";position:fixed;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:-1}
+.section{padding:100px 20px}
+h1{font-size:50px;font-family:'Playfair Display',serif}
+h2{font-size:26px}
+
+button{
+  padding:14px 30px;border:none;border-radius:30px;cursor:pointer;
+  background:linear-gradient(45deg,#ff4d6d,#ff99ac);color:white;
+  box-shadow:0 0 20px rgba(255,77,109,0.8);
+  transition:.3s;position:relative;overflow:hidden;margin:10px;
+}
+button::before{content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;background:rgba(255,255,255,0.3);transition:.5s}
+button:hover::before{left:100%}
+button:hover{transform:scale(1.1)}
+
+.card{background:rgba(255,255,255,0.08);backdrop-filter:blur(15px);padding:35px;border-radius:25px;max-width:600px;margin:auto}
+
+/* Slides */
+.slide{display:none}
+.slide.active{display:block;animation:fade 1s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+.typing{border-right:2px solid white;white-space:nowrap;overflow:hidden}
+
+.heart{position:fixed;animation:float 6s linear infinite}
+@keyframes float{0%{transform:translateY(100vh)}100%{transform:translateY(-10vh);opacity:0}}
+</style>
+</head>
+
+<body>
+<canvas id="stars"></canvas>
+
+<audio id="bgMusic" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="section">
+  <h1 class="typing" id="typingText"></h1>
+  <p>Only if you feel like…</p>
+  <button onclick="start()">Open My Heart</button>
+</div>
+
+<div id="content" style="display:none;">
+
+<div class="section">
+  <div class="card">
+    <div class="slide active">
+      <h2>💌</h2>
+      <p>Dear [riyuuu💕],</p>
+    </div>
+
+    <div class="slide">
+      <h2>🥺</h2>
+      <p>I know I hurt you… and I’m really solly.</p>
+    </div>
+
+    <div class="slide">
+      <h2>📸</h2>
+      <p>I still remember the day [ 3rd jan jyare apde caffe ma hata and ketla happy hata hene riyuuu and tu mara hath thi pizza khati htii ill never forgot this memory 🥺💖 ]…</p>
+    </div>
+
+    <div class="slide">
+      <h2>❤️</h2>
+      <p>You meant everything to me ❤</p>
+    </div>
+
+    <div class="slide">
+      <h2>🌱</h2>
+      <p>I’m trying to become better every day 🙃</p>
+    </div>
+
+    <div class="slide">
+      <h2>🙏</h2>
+      <p>I don’t expect anything… just wanted you to know that i never cheated on youu illl hope that you understand and trust me 🙃
+If you ever feel like coming back…  
+I’ll be here , i love you so much 💕 and ill always waiting for your comeback 
+I'll hope i see you again take care and stay blessed riyuuu  </p>
+    </div>💕🙌🥺
+
+    <button onclick="prevSlide()">⬅️</button>
+    <button onclick="nextSlide()">➡️</button>
+  </div>
+</div>
+
+<div class="section">
+  <div class="card">
+    <h2>🎥 Video</h2>
+    <video width="320" controls>
+      <source src="video.mp4" type="video/mp4">
+    </video>
+  </div>
+</div>
+
+</div>
+
+<script>
+// typing title
+const text="For You ❤️";let i=0;
+(function type(){if(i<text.length){document.getElementById('typingText').innerHTML+=text.charAt(i);i++;setTimeout(type,100)}})();
+
+function start(){
+  document.getElementById('content').style.display='block';
+  document.querySelector('button').style.display='none';
+  document.getElementById('bgMusic').play();
+  startAutoSlides();
+}
+
+// slides (auto + tap anywhere)
+let current=0;
+const slides=document.querySelectorAll('.slide');
+let autoTimer=null;
+
+function showSlide(n){
+  slides.forEach(s=>s.classList.remove('active'));
+  slides[n].classList.add('active');
+}
+
+function nextSlide(){
+  current=(current+1)%slides.length;
+  showSlide(current);
+}
+
+function prevSlide(){
+  current=(current-1+slides.length)%slides.length;
+  showSlide(current);
+}
+
+// AUTO PLAY every 3 seconds
+function startAutoSlides(){
+  stopAutoSlides();
+  autoTimer=setInterval(nextSlide,3000);
+}
+
+function stopAutoSlides(){
+  if(autoTimer){ clearInterval(autoTimer); }
+}
+
+// Tap anywhere to go next (mobile feel)
+document.addEventListener('click', (e)=>{
+  // ignore clicks on buttons/video controls
+  if(e.target.tagName.toLowerCase()==='button' || e.target.tagName.toLowerCase()==='video') return;
+  nextSlide();
+});
+
+// pause on hover (desktop)
+const card=document.querySelector('.card');
+if(card){
+  card.addEventListener('mouseenter', stopAutoSlides);
+  card.addEventListener('mouseleave', startAutoSlides);
+}
+
+// stars
+const c=document.getElementById('stars'),ctx=c.getContext('2d');
+c.width=innerWidth;c.height=innerHeight;
+let stars=[];for(let i=0;i<100;i++){stars.push({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*2})}
+setInterval(()=>{ctx.clearRect(0,0,c.width,c.height);ctx.fillStyle='white';stars.forEach(s=>{ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()})},50);
+
+// hearts
+setInterval(()=>{let h=document.createElement('div');h.className='heart';h.innerHTML='❤️';h.style.left=Math.random()*100+'vw';document.body.appendChild(h);setTimeout(()=>h.remove(),6000)},300);
+
+
+// Cinematic Ending Effect
+function cinematicEnding(){
+  if(current === slides.length - 1){
+    stopAutoSlides();
+    setTimeout(()=>{
+      document.body.style.transition = "all 2s ease";
+      document.body.style.background = "black";
+    },2000);
+  }
+}
+
+// Modify nextSlide to trigger ending
+const originalNext = nextSlide;
+nextSlide = function(){
+  originalNext();
+  cinematicEnding();
+}
+
+</script>
+
+</body>
+</html>
